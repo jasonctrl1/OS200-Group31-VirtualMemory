@@ -12,7 +12,8 @@ def fifo(pages, frames):
             memory.append(page)
     return faults
 
-pages = [1,2,3,4,1,2,5,1,2,3,4,5]
 
-for frames in range(1, 7):
-    print(frames, "frames:", fifo(pages, frames), "faults")
+if __name__ == "__main__":
+    pages = [1,2,3,4,1,2,5,1,2,3,4,5]
+    for frames in range(1, 7):
+        print(frames, "frames:", fifo(pages, frames), "faults")
