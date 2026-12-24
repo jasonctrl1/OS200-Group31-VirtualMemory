@@ -1,9 +1,14 @@
 
 # Module 3 owner: Sarfo Kwaku Jason
+import json
 import matplotlib.pyplot as plt
 from belady import fifo
 
-pages = [1,2,3,4,1,2,5,1,2,3,4,5]
+
+name = input("File (belady, textbook or edge): ")
+with open(f"data/{name}.json") as file:
+    pages = json.load(file)
+
 max_frames = int(input("Maximum number of frames: "))
 
 frames = list(range(1, max_frames + 1))
