@@ -1,0 +1,44 @@
+diff --git a/tests/test_vmsim.py b/tests/test_vmsim.py
+index 03507a4..189d39d 100644
+--- a/tests/test_vmsim.py
++++ b/tests/test_vmsim.py
+@@ -70,6 +70,14 @@ class TestModule2Replacement(unittest.TestCase):     # Member 2
+         self.assertEqual((r.steps[-1].frames, r.steps[-1].evicted), ([1, 3], 2))
+ 
+ 
++    def test_timeline_chart_has_one_line_per_algorithm(self):
++        from matplotlib.figure import Figure
++        from vmsim import charts
++        fig = Figure()
++        charts.faults_timeline(fig, replacement.run_all(CLASSIC, 3))
++        self.assertEqual(len(fig.axes[0].lines), len(replacement.ALGORITHMS))
++
++
+ class TestModule3Belady(unittest.TestCase):          # Member 3
+     def test_fifo_belady_anomaly(self):
+         self.assertEqual(replacement.fifo(BELADY, 3).faults, 9)
+diff --git a/vmsim/charts.py b/vmsim/charts.py
+index d6c8893..a78b209 100644
+--- a/vmsim/charts.py
++++ b/vmsim/charts.py
+@@ -56,3 +56,20 @@ def frame_grid(fig: Figure, result: ReplacementResult) -> None:
+     ax.set_yticklabels([f"Frame {i+1}" for i in range(n_frames)])
+     ax.set_xticks([])
+     ax.set_title(f"{result.name}: {result.faults} faults (red = fault, green = hit)")
++
++
++def faults_timeline(fig: Figure, results: Dict[str, ReplacementResult]) -> None:
++    """Cumulative page faults after each reference, one line per algorithm."""
++    ax = fig.add_subplot(111)
++    for name, r in results.items():
++        total, ys = 0, []
++        for step in r.steps:
++            total += step.fault
++            ys.append(total)
++        ax.plot(range(1, len(ys) + 1), ys, label=name,
++                color=COLORS.get(name), linewidth=1.8)
++    ax.set_xlabel("Reference number")
++    ax.set_ylabel("Cumulative page faults")
++    ax.set_title("Page faults over time")
++    ax.legend()
++    ax.grid(alpha=0.3)

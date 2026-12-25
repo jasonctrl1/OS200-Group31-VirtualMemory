@@ -1,0 +1,6 @@
+Group number: 31
+Project: Virtual Memory Simulator (Option 3)
+
+Member 1: Jacob Neizer Taylor | index no. TODO | GitHub username: TODO | Module 1: Paging and TLB (vmsim/paging.py)
+Member 2: Aziati Isabella Amoakoa | index no. 225CS02000152 | GitHub username: isabellaaziati9-ui | Module 2: Page replacement (vmsim/replacement.py)
+Member 3: Jason Kwaku Sarfo | index no. TODO | GitHub username: TODO | Module 3: Belady's anomaly (vmsim/belady.py)

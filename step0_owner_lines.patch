@@ -1,0 +1,25 @@
+diff --git a/README.md b/README.md
+index c5c5a43..fa1da40 100644
+--- a/README.md
++++ b/README.md
+@@ -7,7 +7,7 @@ Valley View University, Operating Systems, Fall 2026 (Option 3).
+ | Module | Topic | File | Owner (name, index no., GitHub) |
+ | --- | --- | --- | --- |
+ | 1 | Paging address translation with a TLB | `vmsim/paging.py` | Jacob Neizer Taylor, TODO index no. |
+-| 2 | Page replacement: FIFO, LRU, Optimal, Clock, LFU, Random | `vmsim/replacement.py` | TODO |
++| 2 | Page replacement: FIFO, LRU, Optimal, Clock, LFU, Random | `vmsim/replacement.py` | Aziati Isabella Amoakoa, 225CS02000152 |
+ | 3 | Belady's anomaly and faults vs frames | `vmsim/belady.py` | Jason Kwaku Sarfo, TODO index no. |
+ | Shared | Loader, tables, charts, GUI, README | `loader.py`, `report.py`, `charts.py`, `gui.py` | see commit history |
+ 
+diff --git a/vmsim/replacement.py b/vmsim/replacement.py
+index 50a29ac..1b17378 100644
+--- a/vmsim/replacement.py
++++ b/vmsim/replacement.py
+@@ -1,6 +1,6 @@
+ """MODULE 2: Page replacement: FIFO, LRU, Optimal, Clock.
+ 
+-Owner: Member 2 (TODO: put your name and index number here)
++Owner: Member 2 (Aziati Isabella Amoakoa, index no. 225CS02000152)
+ 
+ Every algorithm takes a reference string and a number of frames and returns
+ a ReplacementResult with a step-by-step frame table.
