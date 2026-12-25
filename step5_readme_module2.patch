@@ -1,0 +1,20 @@
+diff --git a/README.md b/README.md
+index fa1da40..e24c447 100644
+--- a/README.md
++++ b/README.md
+@@ -41,6 +41,15 @@ In the GUI, change Frames, TLB size or Page size and press Run to rerun everythi
+ | `locality.json` | Address trace with repeated pages, so the TLB hit ratio is meaningful |
+ | `workload.csv` | CSV format example (`address,page` columns) |
+ 
++## Module 2 (page replacement) in short
++
++Six algorithms in `vmsim/replacement.py`: FIFO, LRU, Optimal, Clock, LFU and Random (fixed seed).
++Each returns a step-by-step frame table. Useful commands:
++
++    python main.py data/classic.json                  # all algorithms, 3 frames
++    python main.py data/lfu_weakness.json --frames 3  # LFU 13 faults vs LRU 4
++    python main.py data/classic.json --save-charts    # includes faults_timeline.png
++
+ ## Test
+ 
+     python -m unittest discover -s tests -v

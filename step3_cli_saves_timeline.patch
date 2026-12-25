@@ -1,0 +1,14 @@
+diff --git a/main.py b/main.py
+index 8939e49..2a95cd2 100644
+--- a/main.py
++++ b/main.py
+@@ -107,7 +107,8 @@ def main(argv=None) -> int:
+         from vmsim import charts
+         os.makedirs("output", exist_ok=True)
+         jobs = [("comparison", lambda f: charts.faults_bar(f, results)),
+-                ("faults_vs_frames", lambda f: charts.faults_vs_frames_plot(f, table))]
++                ("faults_vs_frames", lambda f: charts.faults_vs_frames_plot(f, table)),
++                ("faults_timeline", lambda f: charts.faults_timeline(f, results))]
+         for name, r in results.items():
+             jobs.append((f"frames_{name.lower()}", lambda f, r=r: charts.frame_grid(f, r)))
+         for fname, draw in jobs:
