@@ -6,9 +6,9 @@ Valley View University, Operating Systems, Fall 2026 (Option 3).
 
 | Module | Topic | File | Owner (name, index no., GitHub) |
 | --- | --- | --- | --- |
-| 1 | Paging address translation with a TLB | `vmsim/paging.py` | Jacob Neizer Taylor, TODO index no. |
-| 2 | Page replacement: FIFO, LRU, Optimal, Clock, LFU, Random | `vmsim/replacement.py` | TODO |
-| 3 | Belady's anomaly and faults vs frames | `vmsim/belady.py` | Jason Kwaku Sarfo, TODO index no. |
+| 1 | Paging address translation with a TLB | `vmsim/paging.py` | Jacob Neizer Taylor, 225SC02000273 |
+| 2 | Page replacement: FIFO, LRU, Optimal, Clock, LFU, Random | `vmsim/replacement.py` | Aziati Isabella Amoakoa 225CS02000152 isabellaaziati9-ui|
+| 3 | Belady's anomaly and faults vs frames | `vmsim/belady.py` | Jason Kwaku Sarfo, 225CS02000150|
 | Shared | Loader, tables, charts, GUI, README | `loader.py`, `report.py`, `charts.py`, `gui.py` | see commit history |
 
 ## Install
@@ -49,5 +49,4 @@ Each module has tests that check hand-worked answers from class.
 
 ## AI usage
 
-TODO: describe how AI tools were used (required by the assignment) and confirm
-every member can explain all of the code.
+Claude AI was used
